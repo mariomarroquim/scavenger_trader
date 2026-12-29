@@ -20,7 +20,7 @@ The script must run the following logic in a continuous loop:
    * Market sell any existing Crypto.
 
 2. **Buy Order Execution:**
-   * Limit buy Crypto at the current market price - 0.15%.
+   * Limit buy Crypto at current price +0.15%.
    * Wait up to an hour for the buy order to fill.
    * If still unfilled, cancel it and restart the cycle.
 
@@ -32,7 +32,7 @@ The script must run the following logic in a continuous loop:
    * Run the buy/sell cycle indefinitely.
    * Limit all REST API requests to around 1 per second.
    * Keep skipping the buy/sell cycle if there are no available funds.
-   * If the script fails for network reasons, retry every 5 minutes for an hour.
+   * If the script fails for network reasons, retry every 5 minutes for an hour. If it still fails, log the error and exit the script gracefully.
    * If the script fails for any other reason, log the error and exit the script gracefuly.
 
 5. **Logging:**
