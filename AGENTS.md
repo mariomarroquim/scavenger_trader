@@ -18,6 +18,6 @@ Each script is generated from a Markdown spec (e.g., `script.md` → `script.rb`
 
 ## Logging
   - Log both script execution starting and ending.
-  - Log orders (ID, status, type, side, symbol, price, and quantity) once per status change.
+  - Log orders (ID, status, type, side, symbol, avg. price, and quantity) once per status change.
   - Append all log items to `scavenger_trader.log`, prefixed with date, time, and script name.
   - Don't print messages to STDOUT (e.g., avoid using `puts`).
