@@ -3,7 +3,7 @@
 ## Overview
 
 1. Place a stop-limit buy order using the available BRL balance.
-2. Place an OCO sell order (take profit and stop loss) using the available ETH balance.
+2. Place a limit sell order using the available ETH balance.
 3. Repeat the buy/sell loop indefinitely.
 
 ## Details
@@ -22,12 +22,11 @@ The script must run the initialization once, then repeat the buy and sell steps 
    * If it isn't completely filled within an hour, cancel it and restart the loop.
 
 3. **Sell Order Execution:**
-   * Place an OCO sell order for ETH, based on the last buy order's average fill price:
-     * Take profit: limit sell at + 1.20%.
-     * Stop loss: market sell triggered at - 4.00%.
+   * Limit sell ETH at the last buy order's average fill price + 1.20%.
    * If the filled buy quantity, minus any fees paid in ETH, is below Binance's minimums, do nothing and restart the loop.
    * If that quantity meets the minimums but the available ETH balance doesn't, the balance is outdated: check it again every 5 seconds until it's updated.
-   * Wait indefinitely for either order to be completely filled, then restart the loop.
+   * Wait indefinitely for the sell order to be completely filled, then restart the loop.
+   * There is no stop loss by design: restarting the script already exits the market, and it enters again when there's a new opportunity.
 
 4. **Loop & Error Handling:**
    * Run the buy/sell loop indefinitely.
