@@ -74,7 +74,8 @@ end
 
 class V3
   PAIR = "ETHBRL"
-  HOUR = 3600
+  CANDLE_INTERVAL = "30m"
+  CANDLE_SECONDS = 1800
 
   TREND_CANDLES = 24
   TREND_FACTOR = "1.01".to_d
@@ -158,19 +159,20 @@ class V3
 
   # ---- Trend ----
 
+  # Checks right away, unless the trend was already checked during this candle.
   def wait_for_uptrend
     loop do
-      next_close = (current_hour + 1) * HOUR
       # The extra second makes sure that Binance has closed the candle too.
-      sleep 1 while Time.now.to_i <= next_close
+      sleep 1 while @trend_candle && Time.now.to_i <= (@trend_candle + 1) * CANDLE_SECONDS
       return if uptrend?
     end
   end
 
   # Compares the last close with the average of the last closes.
   def uptrend?
-    @trend_hour = current_hour
-    query = { symbol: PAIR, interval: "1h", limit: TREND_CANDLES, endTime: @trend_hour * HOUR * 1000 - 1 }
+    @trend_candle = current_candle
+    last_close = @trend_candle * CANDLE_SECONDS * 1000 - 1
+    query = { symbol: PAIR, interval: CANDLE_INTERVAL, limit: TREND_CANDLES, endTime: last_close }
     closes = @binance.persist { @binance.call(:get, "klines", **query) }.map { |candle| candle[4].to_d }
     average = closes.sum / closes.size
     rising = closes.last > average * TREND_FACTOR
@@ -179,10 +181,10 @@ class V3
     rising
   end
 
-  # The last trend check holds until another hourly candle closes.
-  def still_uptrend? = @trend_hour == current_hour || uptrend?
+  # The last trend check holds until another 30-minute candle closes.
+  def still_uptrend? = @trend_candle == current_candle || uptrend?
 
-  def current_hour = Time.now.to_i / HOUR
+  def current_candle = Time.now.to_i / CANDLE_SECONDS
 
   # ---- Buy ----
 
