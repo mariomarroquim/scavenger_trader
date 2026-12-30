@@ -77,7 +77,7 @@ class V3
   HOUR = 3600
 
   TREND_CANDLES = 24
-  TREND_FACTOR = "1.02".to_d
+  TREND_FACTOR = "1.01".to_d
   SELL_FACTOR = "1.008".to_d
   TARGET_FACTOR = "1.01".to_d
   AFTER_FEE_FACTOR = "0.999".to_d
